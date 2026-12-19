@@ -38,7 +38,7 @@ A separate `sync_status` collection holds one point per term, with the time of i
 
 ## GitHub Actions workflow
 
-`.github/workflows/upload-next-term.yml` is scheduled for minute `42` of every hour (UTC). GitHub throttles scheduled workflows, so in practice it runs every few hours: from late September to early November 2026 it averaged 4–5 runs a day, about 5 hours apart, whatever minute was chosen. It needs these repository Actions secrets:
+`.github/workflows/upload-next-term.yml` is scheduled for minute `42` of every hour (UTC). GitHub throttles scheduled workflows, so in practice it runs every few hours: from late September to early November 2026 it averaged 4–5 runs a day, about 5 hours apart. From November 10 to December 19, 2026 that fell to 2.7 runs a day, typically 8 hours apart and once 26.5 hours. It needs these repository Actions secrets:
 
 - `QDRANT_API_KEY`
 - `QDRANT_LINK`
