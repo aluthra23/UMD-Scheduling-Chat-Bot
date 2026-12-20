@@ -4,6 +4,8 @@ import requests
 
 
 RETRYABLE_STATUSES = {408, 425, 429, 500, 502, 503, 504}
+# ChunkedEncodingError: the connection dropped partway through the page.
+RETRYABLE_ERRORS = (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError)
 DEFAULT_TIMEOUT = (10, 60)
 
 
@@ -17,7 +19,7 @@ def fetch(url, *, allow_not_found=False, attempts=4, timeout=DEFAULT_TIMEOUT, sl
     for attempt in range(1, attempts + 1):
         try:
             response = requests.get(url, timeout=timeout)
-        except (requests.ConnectionError, requests.Timeout) as error:
+        except RETRYABLE_ERRORS as error:
             last_error = error
         else:
             if response.status_code == 404 and allow_not_found:

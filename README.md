@@ -68,7 +68,7 @@ Documents have deterministic UUIDs and content hashes. After each scrape, `main.
 
 Several safeguards stop a bad scrape from wiping data:
 
-- Every request to UMD's websites goes through `helping_files/http_utils.fetch`. It retries timeouts, connection errors, 429s, and 5xx responses, and raises once retries run out. A failed page is never mistaken for an empty one.
+- Every request to UMD's websites goes through `helping_files/http_utils.fetch`. It retries timeouts, connection errors, pages cut off partway, 429s, and 5xx responses, and raises once retries run out. A failed page is never mistaken for an empty one.
 - Before deleting anything, `main.py` refuses to remove more than 25% of a source's documents (or all of them) unless you pass `--allow-mass-delete`.
 - The gen-ed and course-prefix scrapers only rewrite their CSVs after a successful scrape, and fail if they find no entries.
 - CSVs are read as text, so IDs like section `0101` are never turned into numbers.
